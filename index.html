@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Explore Incredible India</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- ====== STYLE ====== -->
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #1d2671, #c33764);
+      min-height: 100vh;
+    }
+
+    header {
+      text-align: center;
+      padding: 40px 20px;
+      color: #fff;
+    }
+
+    header h1 {
+      font-size: 3rem;
+      letter-spacing: 2px;
+    }
+
+    header p {
+      margin-top: 10px;
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+      padding-bottom: 50px;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 15px 25px rgba(0,0,0,0.25);
+      transition: transform 0.4s, box-shadow 0.4s;
+    }
+
+    .card:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 25px 40px rgba(0,0,0,0.35);
+    }
+
+    .card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 20px;
+    }
+
+    .card-content h2 {
+      color: #c33764;
+      margin-bottom: 8px;
+    }
+
+    .address {
+      font-size: 0.9rem;
+      color: #666;
+      margin-bottom: 12px;
+    }
+
+    .history {
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: #333;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #fff;
+      opacity: 0.85;
+    }
+
+    .glow {
+      animation: glow 3s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 5px #fff; }
+      to { text-shadow: 0 0 15px #ffd700; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ====== HEADER ====== -->
+  <header>
+    <h1 class="glow">Explore Incredible India</h1>
+    <p>Discover history, culture, and beauty across iconic destinations</p>
+  </header>
+
+  <!-- ====== MAIN CONTENT ====== -->
+  <div class="container" id="places"></div>
+
+  <!-- ====== FOOTER ====== -->
+  <footer>
+    © 2025 Travel Project | Designed with ❤
+  </footer>
+
+  <!-- ====== SCRIPT ====== -->
+  <script>
+    const travelPlaces = [
+      {
+        name: "Taj Mahal",
+        image: "https://images.unsplash.com/photo-1524492412937-b28074a5d7da",
+        address: "Agra, Uttar Pradesh, India",
+        history: "The Taj Mahal was built in 1632 by Mughal Emperor Shah Jahan. It stands as a symbol of eternal love and is a UNESCO World Heritage Site."
+      },
+      {
+        name: "The Great Buddha statue",
+        image: "https://clubmahindra.gumlet.io/blog/images/Great-Buddha-Statue-resized.jpg?w=376&dpr=2.6",
+        address: "Bihar, India",
+        history: "The Great Buddha Statue represents Gautama Buddha in deep meditation. It is a UNESCO World Heritage Site, marking the place where Buddha attained enlightenment."
+      },
+      {
+        name: "Jaipur City Palace",
+        image: "https://t3.ftcdn.net/jpg/05/05/66/28/360_F_505662817_lfTnM7wKs15vIEGHnOFnuuAMCZFLJeyK.jpg",
+        address: "Jaipur, Rajasthan, India",
+        history: "The City Palace was built by Maharaja Sawai Jai Singh II. It showcases a blend of Mughal and Rajput architectural styles."
+      },
+      {
+        name: "Hampi",
+        image: "https://www.anubhavvacations.in/blog/wp-content/uploads/2024/10/hampi-karnataka.webp",
+        address: "Karnataka, India",
+        history: "Hampi was the capital of the Vijayanagara Empire in the 14th century. The ruins highlight India’s rich architectural heritage."
+      },
+      {
+        name: "Golden Temple",
+        image: "https://m.media-amazon.com/images/I/614SuJDunCL._AC_UF894,1000_QL80_.jpg",
+        address: "Amritsar, Punjab, India",
+        history: "The Golden Temple was founded by Guru Ram Das in the 16th century. It is the holiest shrine of Sikhism."
+      },
+      {
+        name: "Gateway of India",
+        image: "https://media.istockphoto.com/id/460674827/photo/mumbai-harbour-taj-mahal-palace-hotel-and-gateway-of-india.jpg?s=612x612&w=0&k=20&c=5fwLSPjH4tiSn151kDT5FI845LmyELSocj940GmQ4V4=",
+        address: "Mumbai, Maharashtra, India",
+        history: "Built in 1924, the Gateway of India commemorates the visit of King George V. It is an iconic landmark of Mumbai."
+      }
+    ];
+
+    const container = document.getElementById('places');
+
+    travelPlaces.forEach(place => {
+      const card = document.createElement('div');
+      card.className = 'card';
+
+      card.innerHTML = `
+        <img src="${place.image}" alt="${place.name}">
+        <div class="card-content">
+          <h2>${place.name}</h2>
+          <div class="address">📍 ${place.address}</div>
+          <div class="history">${place.history}</div>
+        </div>
+      `;
+
+      container.appendChild(card);
+    });
+  </script>
+
+</body>
+</html>
